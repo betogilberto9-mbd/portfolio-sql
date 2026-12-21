@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- saved from url=(0126)file:///C:/Users/Beto/Documents/Codex/2026-12-16/documentar-como-projeto-mostr-vel-com/outputs/auditoria-qualidade-vendas.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projeto de auditoria de qualidade de dados em uma base SQL de vendas: clientes, pedidos e produtos.">
+<title>Auditoria de qualidade de dados — base de vendas</title>
+<style>
+:root{--ink:#17211d;--muted:#5d6a63;--paper:#f4f5ef;--card:#fff;--green:#196b50;--lime:#d9f36a;--line:#dce2d8;--red:#a33b31;--amber:#8a5a12;--shadow:0 14px 40px #17211d0b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.hero{padding:72px 0 52px;background:#e8eee4;border-bottom:1px solid var(--line)}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--green)}h1{font-size:clamp(2.3rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;max-width:850px;margin:18px 0}.intro{font-size:1.12rem;max-width:730px;color:#435149}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.pill{border:1px solid #c9d5c8;border-radius:999px;padding:7px 13px;font-size:.84rem;background:#ffffff91}.section{padding:46px 0}.section h2{font-size:1.8rem;letter-spacing:-.035em;margin:0 0 10px}.lead{color:var(--muted);max-width:760px;margin:0 0 24px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.card,.query,.note{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:21px}.stat strong{font-size:2.2rem;line-height:1;letter-spacing:-.05em;display:block;color:var(--green)}.stat span{display:block;color:var(--muted);font-size:.88rem;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:23px}.tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}.card h3{margin:7px 0 9px;font-size:1.18rem}.card p{margin:0;color:var(--muted)}.result{margin-top:17px;padding:12px 14px;border-radius:10px;background:#f1f5ef;font-weight:650}.result.bad{background:#fff0ec;color:var(--red)}.result.good{background:#eaf5ed;color:var(--green)}.result.warn{background:#fff6df;color:var(--amber)}.names{font-size:.88rem;margin-top:11px;color:#435149}.query{margin-top:16px;overflow:hidden}.query summary{padding:13px 17px;cursor:pointer;font-weight:700;color:var(--green)}pre{margin:0;padding:18px;overflow:auto;background:#17211d;color:#eaf4e9;font-size:.82rem;line-height:1.55}code{font-family:Consolas,"SFMono-Regular",monospace}.note{padding:18px 20px;color:var(--muted);margin-top:20px}.note strong{color:var(--ink)}.foot{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--muted);font-size:.88rem}.foot strong{color:var(--ink)}@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding:52px 0 38px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.wrap{width:min(100% - 28px,1100px)}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Projeto 01 · Qualidade de dados · SQL</div><h1>Auditoria de qualidade de dados — base de vendas</h1><p class="intro">Uma revisão prática de três tabelas de vendas para encontrar lacunas cadastrais, valores inconsistentes, duplicidades, datas inválidas e pedidos órfãos. Cada achado está acompanhado da contagem observada e da consulta usada.</p><div class="meta"><span class="pill">30 clientes</span><span class="pill">12 produtos</span><span class="pill">90 pedidos</span><span class="pill">02/10/2026 — 27/12/2026</span><span class="pill">SQLite</span></div></div></header>
+<main class="wrap">
+<section class="section"><div class="eyebrow">Resumo da auditoria</div><h2>O que apareceu na base</h2><p class="lead">Os problemas confirmados concentram-se em dados cadastrais incompletos e em dois pedidos cujo valor registrado não corresponde ao preço unitário do produto.</p><div class="stats"><div class="stat"><strong>5</strong><span>clientes sem telefone</span></div><div class="stat"><strong>2</strong><span>pedidos com valor zero e divergência</span></div><div class="stat"><strong>0</strong><span>e-mails duplicados (nomes também)</span></div><div class="stat"><strong>0</strong><span>datas inválidas ou pedidos órfãos</span></div></div></section>
+<section class="section"><div class="eyebrow">Achados e evidências</div><h2>Problemas identificados</h2><div class="grid">
+<article class="card"><div class="tag">Clientes · Completude</div><h3>Telefones faltando</h3><p>Há clientes sem telefone cadastrado, o que reduz a disponibilidade de contato para atendimento.</p><div class="result bad">5 clientes afetados</div><div class="names">Beatriz Ramos · Diego Rocha · Gabriela Alves · Lucas Ferreira · Vanessa Cruz</div><details class="query"><summary>Ver consulta SQL</summary><pre><code>SELECT nome
+FROM clientes
+WHERE telefone IS NULL
+ORDER BY nome;</code></pre></details></article>
+<article class="card"><div class="tag">Pedidos · Valores</div><h3>Valores zerados suspeitos</h3><p>Dois pedidos têm valor total igual a zero, apesar de ambos registrarem quantidade 1.</p><div class="result bad">2 pedidos: #89 e #90</div><div class="names">Pedido 89 — 26/11/2026 · Pedido 90 — 24/11/2026</div><details class="query"><summary>Ver consulta SQL</summary><pre><code>SELECT id, cliente_id, produto_id, data_pedido, quantidade, valor
+FROM pedidos
+WHERE valor = 0;</code></pre></details></article>
+<article class="card"><div class="tag">Pedidos × Produtos · Consistência</div><h3>Valor diferente de quantidade × preço</h3><p>A comparação entre o valor registrado e quantidade × preço do produto apontou os mesmos dois pedidos zerados.</p><div class="result bad">2 divergências — sem casos adicionais</div><div class="names">#89 · Caio Henrique · Teclado mecânico · esperado R$ 299,00<br>#90 · Felipe Torres · Luminária LED · esperado R$ 129,90</div><details class="query"><summary>Ver consulta SQL</summary><pre><code>SELECT p.id, c.nome AS cliente, pr.nome AS produto,
+       p.valor,
+       ROUND(p.quantidade * pr.preco, 2) AS valor_esperado
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+JOIN produtos pr ON pr.id = p.produto_id
+WHERE ABS(p.valor - p.quantidade * pr.preco) &gt; 0.01;</code></pre></details></article>
+<article class="card"><div class="tag">Clientes · Unicidade</div><h3>E-mails duplicados</h3><p>Nenhum e-mail se repetiu na verificação. Os nomes também não apresentaram duplicidade.</p><div class="result good">0 duplicados</div><details class="query"><summary>Ver consulta SQL</summary><pre><code>SELECT email, COUNT(*) AS qtd
+FROM clientes
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</code></pre></details></article>
+<article class="card"><div class="tag">Pedidos · Validade</div><h3>Datas inválidas</h3><p>Nenhuma data foi interpretada como inválida. O período observado vai de 02/10/2026 a 27/12/2026.</p><div class="result good">0 datas inválidas · 90 pedidos no período</div><details class="query"><summary>Ver consultas SQL</summary><pre><code>SELECT COUNT(*) AS datas_invalidas
+FROM pedidos
+WHERE date(data_pedido) IS NULL;
+
+SELECT MIN(data_pedido) AS primeira,
+       MAX(data_pedido) AS ultima
+FROM pedidos;</code></pre></details></article>
+<article class="card"><div class="tag">Pedidos · Integridade referencial</div><h3>Pedidos sem cliente (órfãos)</h3><p>Todos os pedidos encontrados apontam para um cliente existente.</p><div class="result good">0 pedidos órfãos</div><details class="query"><summary>Ver consulta SQL</summary><pre><code>SELECT COUNT(*) AS pedidos_orfaos
+FROM pedidos p
+LEFT JOIN clientes c ON c.id = p.cliente_id
+WHERE c.id IS NULL;</code></pre></details></article>
+</div><div class="note"><strong>Como interpretar o resumo:</strong> os dois pedidos com valor zero são exatamente os dois pedidos que divergem do cálculo quantidade × preço. Portanto, são 2 pedidos problemáticos, não 4 ocorrências independentes.</div></section>
+<section class="section"><div class="eyebrow">Fechamento · Dia 19</div><h2>Lista de problemas para acompanhamento</h2><p class="lead">5 clientes sem telefone; 2 pedidos com valor zerado e divergente do esperado; 0 e-mails duplicados; 0 datas inválidas; 0 pedidos órfãos. Essa lista serve de base para o Projeto 1.</p></section>
+</main><footer class="foot"><div class="wrap"><strong>Projeto de portfólio · Auditoria de dados SQL</strong><br>Escopo: clientes, produtos e pedidos · Resultados e contagens conforme conferência da base.</div></footer>
+
+</body></html>

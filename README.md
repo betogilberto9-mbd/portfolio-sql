@@ -17,7 +17,7 @@ Os mesmos números em 4 gráficos — mês, cidade, categoria e top clientes —
 → [`projeto-3-dashboard-vendas/`](projeto-3-dashboard-vendas/)
 
 ## Ferramentas
-SQL (SQLite), DB Browser for SQLite, planilhas (CSV/Excel) e dashboard (Looker Studio/Power BI).
+SQL (SQLite), DB Browser for SQLite e planilhas (CSV/Excel), com gráficos do dashboard em Excel.
 
 ## Observação
 Base de prática montada para estudo, com estrutura igual à de uma base real de vendas (clientes, produtos e pedidos). Dezembro de 2026 está incompleto na base (dados até 27/12), e isso está sinalizado onde importa.

@@ -18,5 +18,5 @@ Antes de usar os números de vendas para decidir, é preciso saber se a base é 
 ## Conclusão (linguagem de cliente)
 Revisei a base de vendas de outubro a dezembro de 2026 (30 clientes e 90 pedidos) e encontrei dois pontos para corrigir antes de usar os números para decidir: 5 clientes estão sem telefone para contato e 2 pedidos estão com valor zerado, o que distorce o total de vendas até ser corrigido. Os demais cadastros estão consistentes — sem e-mails duplicados, sem datas inválidas e sem pedidos órfãos — então, fora esses 7 registros, a base já serve para relatórios de vendas por período, cidade e categoria.
 
-## Consultas
-Ver [`consultas.sql`](consultas.sql).
+## Entrega
+Página de auditoria em [`auditoria.html`](auditoria.html). Consultas em [`consultas.sql`](consultas.sql).

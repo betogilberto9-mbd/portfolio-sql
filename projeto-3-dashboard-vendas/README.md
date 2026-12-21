@@ -10,6 +10,6 @@ Quatro gráficos, cada um com uma frase de leitura:
 4. **Top clientes** — Dois clientes puxam o resultado: Carla Mendes (R$ 16.760,40) e Isabela Nunes (R$ 16.187,80) somam 36,5% das vendas.
 
 ## Como foi montado
-Cada gráfico nasceu de uma consulta SQL exportada em CSV e conectada ao dashboard (Looker Studio/Power BI). Consultas em [`consultas.sql`](consultas.sql).
+![Dashboard de vendas](dashboard.png)
 
-> Adicionar aqui o print ou o link do dashboard quando ele estiver pronto.
+Cada gráfico nasceu de uma consulta SQL exportada em CSV e montada na planilha [`painel-vendas.xlsx`](painel-vendas.xlsx). Consultas em [`consultas.sql`](consultas.sql).
